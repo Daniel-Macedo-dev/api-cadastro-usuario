@@ -1,49 +1,47 @@
-# API de Cadastro de Usuário
+# api-cadastro-usuario
 
-Este projeto é uma API RESTful desenvolvida em Java com Spring Boot para gerenciar o cadastro de usuários. A estrutura foi organizada seguindo boas práticas de desenvolvimento orientado a objetos, utilizando arquitetura em camadas e persistência com banco de dados.
+API REST em Java e Spring Boot para cadastrar, listar, atualizar e remover usuários. Projeto de estudo de arquitetura em camadas com Spring Data JPA e H2 em memória.
 
-## 🧱 Tecnologias Utilizadas
+## Stack
 
-- Java 17+ (ou superior)
-- Spring Boot
-- Spring Data JPA
-- H2 Database (pode ser substituído por PostgreSQL)
-- Maven
+- Java 24 (`java.version` do `pom.xml`)
+- Spring Boot 3.5.3 (Web, Data JPA)
+- H2 em memória
 - Lombok
-- Postman (para testes de requisição)
+- Maven (wrapper incluído)
 
-## 📁 Estrutura do Projeto
+## Estrutura
 
-- `business`: regras de negócio
-- `controller`: endpoints REST  
-- `entities`: entidades do banco  
-- `repository`: acesso ao banco  
+O projeto Maven fica na pasta `cadastro-usuario/`. Pacote base: `com.fatec.cadastro_usuario`.
 
-## 🚀 Funcionalidades
+- `controller`: `UsuarioController`
+- `business`: `UsuarioService`
+- `infrastructure/entities`: `Usuario` (`id`, `email`, `nome`)
+- `infrastructure/repository`: repositório JPA
 
-- Cadastro de usuários
-- Atualização de dados
-- Exclusão lógica ou física
-- Listagem de usuários
-- Validação com DTOs
-- Camada de serviço desacoplada com interfaces
+A entidade `Usuario` é usada direto nas requisições; não há DTOs nem validação por anotações.
 
-## 🔧 Como Executar
+## Como rodar
 
-1. Clone o projeto:
-   ```bash
-   git clone https://github.com/Daniel-Macedo-dev/api-cadastro-usuario.git
+Requisito: JDK 24.
 
-    Acesse o diretório:
+```bash
+cd cadastro-usuario
+./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
+```
 
-cd api-cadastro-usuario
+A API sobe em `http://localhost:8080`. O banco é `jdbc:h2:mem:usuario` (usuário `sa`, senha em branco) e os dados somem ao reiniciar.
 
-Compile e execute:
+## Endpoints
 
-    ./mvnw spring-boot:run
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `POST` | `/usuario` | Cria um usuário (corpo JSON com `email` e `nome`) |
+| `GET` | `/usuario` | Lista os usuários |
+| `GET` | `/usuario/{email}?email=...` | Busca por e-mail. O controller lê o e-mail do query param `email` |
+| `PUT` | `/usuario/{id}` | Atualiza o usuário pelo id |
+| `DELETE` | `/usuario?email=...` | Remove o usuário pelo e-mail |
 
-    Teste as rotas usando o Postman ou outro cliente HTTP.
+## Licença
 
-📄 Licença
-
-Este projeto está licenciado sob a MIT License.
+MIT. Veja [LICENSE](LICENSE).
